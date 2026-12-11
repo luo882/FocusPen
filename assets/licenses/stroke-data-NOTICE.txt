@@ -1,0 +1,4 @@
+本目录中的 stroke_medians.json 提取自 hanzi-writer-data 2.0.1 的 medians 字段，
+只保留笔顺中心线坐标，用于书写动画；字形仍由随包字体渲染。
+源数据采用 ARPHIC Public License，许可全文见同目录 ARPHICPL.TXT。
+修改日期：2026-12-09。

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# PyInstaller / builds
+build/
+dist/
+*.spec.bak
+*.exe
+
+# Generated documents and screenshots
+*.pdf
+SHA256SUMS.txt
+image.png
+build_tools/shots/
+build_tools/_*/
+build_tools/perf.json
+
+# Private conversation logs
+对话记录/
+
+# OS
+Thumbs.db
+.DS_Store

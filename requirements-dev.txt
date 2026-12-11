@@ -1,0 +1,9 @@
+-r requirements.txt
+pytest>=8
+pytest-qt
+pypdf
+PyMuPDF
+reportlab
+pillow
+fonttools
+pyinstaller
