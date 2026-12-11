@@ -7,3 +7,5 @@ reportlab
 pillow
 fonttools
 pyinstaller
+edge-tts
+qrcode

@@ -146,6 +146,14 @@ python build_tools/verify_docs.py  # PDF 字体完整性自检
 - `用户手册_中文.pdf`
 - `User_Manual_EN.pdf`
 
+## 介绍视频
+
+```bash
+python build_tools/make_video.py
+```
+
+生成 `视频/专注记_介绍_1分钟.mp4`（1920×1080、30fps、中文配音）。需要 `ffmpeg`、`edge-tts`、`qrcode`；脚本用离屏 Qt 实拍书写过程，并把 GitHub 地址与二维码放进片尾。
+
 ## 目录结构
 
 ```

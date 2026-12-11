@@ -22,6 +22,9 @@ build_tools/perf.json
 # Private conversation logs
 对话记录/
 
+# Generated introduction video
+视频/
+
 # OS
 Thumbs.db
 .DS_Store
