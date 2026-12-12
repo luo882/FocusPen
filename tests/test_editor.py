@@ -460,6 +460,18 @@ def test_page_operations_undo(qapp):
     assert ed.text == "甲\f乙\f丙"
 
 
+def test_toggle_preview_shows_rail_in_auto(qapp):
+    ed = make_editor(qapp)
+    assert ed._preview_mode == "auto"
+    assert not ed.rail.isVisible()
+    ed.toggle_preview()
+    assert ed.rail.isVisible() is True
+    assert ed._rail_manual is True
+    ed.toggle_preview()
+    assert ed.rail.isVisible() is False
+    assert ed._rail_manual is False
+
+
 def test_preview_mode_auto_default_hides_rail(qapp):
     ed = make_editor(qapp)
     assert ed._preview_mode == "auto"

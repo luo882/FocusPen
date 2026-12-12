@@ -2,7 +2,7 @@
 
 一台只用来写字的电子本子。打开之后，屏幕上只有纸和笔；你敲下的每个字，笔尖都会飞到那个位置，一笔一笔地写出来。
 
-- 版本：1.4.1
+- 版本：1.4.2
 - 平台：Windows 10 / 11（64 位）
 - 离线运行，不登录、不联网、不收集数据
 - 开源地址：<https://github.com/luo882/FocusPen>
@@ -10,7 +10,7 @@
 
 ## 下载与安装
 
-交付安装包：`专注记_v1.4.1_x64_Setup.exe`
+交付安装包：`专注记_v1.4.2_x64_Setup.exe`
 
 1. 双击安装包，按提示完成安装。默认安装到 `D:\software\tools\FocusPen`，可在安装界面修改。
 2. 安装完成后，桌面与开始菜单会有「专注记」快捷方式。
@@ -129,12 +129,12 @@ pyinstaller --noconfirm --clean --windowed --onedir --name FocusPen ^
 "C:\Program Files (x86)\NSIS\makensis.exe" -INPUTCHARSET UTF8 build_tools/installer.nsi
 ```
 
-生成 `专注记_v1.4.1_x64_Setup.exe`（默认安装到 `D:\software\tools\FocusPen`、桌面快捷方式、`.pen` 文件关联、卸载程序）。
+生成 `专注记_v1.4.2_x64_Setup.exe`（默认安装到 `D:\software\tools\FocusPen`、桌面快捷方式、`.pen` 文件关联、卸载程序）。
 
 ## 测试与文档
 
 ```bash
-python -m pytest tests -q          # 95 项自动化测试
+python -m pytest tests -q          # 96 项自动化测试
 python build_tools/perf.py         # 性能测量
 python build_tools/snap.py         # 离屏视觉样张
 python build_tools/real_snap.py    # 真实窗口检查
@@ -186,7 +186,7 @@ assets/
   fonts/                   10 款字体（SIL OFL 1.1）
   sounds/                  雨声 / 笔尖沙沙声
   icon.ico / icon.png
-tests/                     95 项自动化测试
+tests/                     96 项自动化测试
 build_tools/               打包、图标、截图、性能、文档脚本
 dist/FocusPen/             打包后的程序目录
 ```
@@ -204,4 +204,4 @@ dist/FocusPen/             打包后的程序目录
 - 笔顺模式下，草书字体的笔尖路径按标准笔顺走，可能与字形笔画略有差异。
 - 手写 / 印刷字体对生僻字的覆盖不同，缺字会自动回退，可能造成个别字风格不一致。
 - 文件夹只支持一层，不支持嵌套子文件夹。
-- 1.4.1 不包含云同步、AI 续写与社交分享。
+- 1.4.2 不包含云同步、AI 续写与社交分享。

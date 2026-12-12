@@ -166,6 +166,7 @@ class EditorWidget(QWidget):
         self._preview_mode = str(self.settings.get("preview_mode", "auto"))
         self._writing_mode = "horizontal"
         self._peek_shown = False
+        self._rail_manual = False
         self._rail_hovered = False
         self._peek_anim: QPropertyAnimation | None = None
         self._view_mode = str(self.settings.get("view_mode", "scroll"))
@@ -601,7 +602,26 @@ class EditorWidget(QWidget):
     def toggle_preview(self) -> None:
         self.picker.hide()
         self.font_picker.hide()
-        self.set_preview_visible(not self._preview_enabled)
+        shown = self._preview_enabled and (
+            self._rail_manual or (self.rail.isVisible() and self._peek_shown)
+        )
+        if self._preview_mode == "fixed":
+            shown = self._preview_enabled and self.rail.isVisible()
+        if shown:
+            self._preview_enabled = False
+            self._rail_manual = False
+            self._peek_shown = False
+            self._apply_rail_visibility()
+            self.preview_visibility_changed.emit(False)
+            self.toast.show_message("页面预览：关", 1100)
+        else:
+            self._preview_enabled = True
+            self._rail_manual = True
+            self._peek_shown = True
+            self._apply_rail_visibility()
+            self.preview_visibility_changed.emit(True)
+            self.toast.show_message("页面预览：开", 1100)
+        self.update()
 
     def set_preview_visible(self, visible: bool, persist: bool = True) -> None:
         if visible == self._preview_enabled:
@@ -635,6 +655,11 @@ class EditorWidget(QWidget):
         if self._peek_anim is not None:
             self._peek_anim.stop()
             self._peek_anim = None
+        if self._rail_manual and self._preview_enabled:
+            self._peek_timer.stop()
+            self._peek_shown = True
+            self._set_rail_peek(True)
+            return
         if self._preview_mode == "fixed":
             self._peek_shown = False
             self.rail.setVisible(self._preview_enabled)
@@ -696,7 +721,7 @@ class EditorWidget(QWidget):
     def _hide_peek(self) -> None:
         if self._preview_mode != "auto":
             return
-        if self._rail_hovered:
+        if self._rail_manual or self._rail_hovered:
             return
         if self._peek_shown:
             self._peek_shown = False
@@ -708,7 +733,7 @@ class EditorWidget(QWidget):
             return
         if hovering:
             self._show_peek()
-        else:
+        elif not self._rail_manual:
             self._peek_timer.start()
 
     def _near_peek_edge(self, x: float) -> bool:
@@ -885,6 +910,7 @@ class EditorWidget(QWidget):
         self.rail.set_thumb_size(str(self.settings.get("thumb_size", "medium")))
         rw = self.rail.width()
         self._peek_shown = False
+        self._rail_manual = False
         self._rail_hovered = False
         self._apply_rail_visibility()
 

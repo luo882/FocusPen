@@ -367,7 +367,7 @@ def manual_cn() -> list:
     S = CN_S
     st: list = []
     st += cover(
-        "专注记", "用户手册", "FocusPen 1.4.1\n2026 年 12 月", "只写字。", S
+        "专注记", "用户手册", "FocusPen 1.4.2\n2026 年 12 月", "只写字。", S
     )
     st.append(H1("1　产品说明", S))
     st.append(BODY(
@@ -375,7 +375,7 @@ def manual_cn() -> list:
         "您敲下的每一个字，笔尖都会飞到那个位置，一笔一笔地写出来。"
         "没有工具栏、没有字数统计、没有提醒，也没有网络。", S))
     st.append(BODY(
-        "整个软件只围绕一件事：让人安静地写完一页。本手册对应 1.4.1 版本。", S))
+        "整个软件只围绕一件事：让人安静地写完一页。本手册对应 1.4.2 版本。", S))
 
     st.append(H2("1.1　设计原则", S))
     st += BULLETS([
@@ -388,7 +388,7 @@ def manual_cn() -> list:
     st.append(H1("2　安装与卸载", S))
     st.append(H2("2.1　安装", S))
     st.append(BODY(
-        "双击安装包「专注记_v1.4.1_x64_Setup.exe」。默认安装到 D:\\software\\tools\\FocusPen，"
+        "双击安装包「专注记_v1.4.2_x64_Setup.exe」。默认安装到 D:\\software\\tools\\FocusPen，"
         "可在安装界面修改路径；安装程序不写入系统目录。", S))
     st += BULLETS([
         "安装完成后，桌面和开始菜单会出现「专注记」快捷方式。",
@@ -475,7 +475,7 @@ def manual_cn() -> list:
     st.append(BODY(
         "预览栏有三种显示方式，可在设置 →「页面与视图」里选择：常驻（始终显示）、自动（默认，"
         "鼠标靠窗口左边缘滑出、移开滑回）、隐藏。按 Ctrl + B，或点击标题栏最左侧的预览按钮，"
-        "可随时强制开关；隐藏后纸面恢复为完整居中。", S))
+        "可随时强制开关；自动模式下按 Ctrl + B 会固定显示预览栏，再按一次隐藏。隐藏后纸面恢复为完整居中。", S))
     st.append(BODY(
         "在缩略图上右键，可删除本页、复制本页，或在本页之前 / 之后插入空白页；悬停缩略图时右上角"
         "会浮现一个小 ×，点击即删除。删除会弹出确认框并预览该页开头文字，所有页面操作都可 Ctrl + Z 撤销。", S))
@@ -748,7 +748,7 @@ def manual_en() -> list:
     S = EN_S
     st: list = []
     st += cover(
-        "FocusPen", "User Manual", "Version 1.4.1\nDecember 2026",
+        "FocusPen", "User Manual", "Version 1.4.2\nDecember 2026",
         "Only write.", S,
     )
     st.append(H1("1  About FocusPen", S))
@@ -759,7 +759,7 @@ def manual_en() -> list:
         "no reminder, and no network.", S))
     st.append(BODY(
         "The whole application is built around a single idea: let a person finish one page in peace. "
-        "This manual covers version 1.4.1.", S))
+        "This manual covers version 1.4.2.", S))
 
     st.append(H2("1.1  Design principles", S))
     st += BULLETS([
@@ -772,7 +772,7 @@ def manual_en() -> list:
     st.append(H1("2  Install and uninstall", S))
     st.append(H2("2.1  Install", S))
     st.append(BODY(
-        "Double-click FocusPen_v1.4.1_x64_Setup.exe. The default location is D:\\software\\tools\\FocusPen; "
+        "Double-click FocusPen_v1.4.2_x64_Setup.exe. The default location is D:\\software\\tools\\FocusPen; "
         "you can change it in the installer. No system folder is modified.", S))
     st += BULLETS([
         "A FocusPen shortcut is created on the desktop and in the Start menu.",
@@ -868,7 +868,7 @@ def manual_en() -> list:
         "The rail has three display modes, set under Settings, Page & View: Fixed (always shown), Auto "
         "(the default - it slides out when the pointer reaches the window's left edge and slides back when "
         "you leave), and Hidden. Press Ctrl + B, or click the preview button in the title bar, to force it "
-        "on or off.", S))
+        "on or off; in Auto mode, Ctrl + B pins the rail open and another press hides it.", S))
     st.append(BODY(
         "Right-click a thumbnail to delete the page, duplicate it, or insert a blank page before / after it. "
         "Hovering a thumbnail reveals a small x in its top-right corner that deletes it. Deletion asks for "
@@ -1195,13 +1195,14 @@ CASES = [
     ("TC-93", "书写方向写入 .pen，新建本子使用默认方向"),
     ("TC-94", "宣纸 / 复古纸 PDF 无渐变色块，左边缘为纸色"),
     ("TC-95", "导出 1200 DPI、纤维纸张、无外框设置生效"),
+    ("TC-96", "自动模式下 Ctrl + B 固定显示预览栏，再按隐藏"),
 ]
 def report() -> list:
     S = CN_S
     perf = json.loads((ROOT / "build_tools" / "perf.json").read_text(encoding="utf-8"))
     st: list = []
     st += cover(
-        "专注记", "评测报告", "FocusPen 1.4.1\n2026 年 12 月", "证据先于结论。", S
+        "专注记", "评测报告", "FocusPen 1.4.2\n2026 年 12 月", "证据先于结论。", S
     )
     st.append(H1("1　测试环境", S))
     st += make_table(
@@ -1230,7 +1231,7 @@ def report() -> list:
         "视觉检查另用 1440 x 900 与 2560 x 1392 两种尺寸离屏抓图，并逐张人工核对。"
         "打包后的 exe 通过 --selftest 参数输出字体与资源加载结果，确认冻结环境下资源路径正确。", S))
     st.append(BODY(
-        "自动化测试共 95 项，全部通过。性能数据取 5 次排版测量的平均值与最大值；"
+        "自动化测试共 96 项，全部通过。性能数据取 5 次排版测量的平均值与最大值；"
         "启动时间取打包后 exe 自检的三次测量。", S))
 
     st.append(H1("3　结果汇总", S))
@@ -1241,11 +1242,11 @@ def report() -> list:
             ["存储", "7", "7", "0", "原子写入、改名、历史版本、书写方向字段正常"],
             ["撤销", "2", "2", "0", "顺序与上限正确"],
             ["PDF 导出", "6", "6", "0", "横排 / 竖排、清晰度、纸张纹理、外框、字体嵌入正常"],
-            ["编辑器", "35", "35", "0", "输入、输入法、滚动、双页、字体、笔、笔顺、竖排、框选、剪贴板、查找替换正常"],
+            ["编辑器", "36", "36", "0", "输入、输入法、滚动、双页、字体、笔、笔顺、竖排、预览开关、框选、剪贴板、查找替换正常"],
             ["界面与文件打开", "6", "6", "0", "新建、默认方向、路径打开、设置面板正常"],
             ["书架 / 文件夹 / 回收站", "22", "22", "0", "网格、搜索、标签、文件夹、拖拽高亮、回收站、界面字号正常"],
             ["页面预览 / 页面管理", "7", "7", "0", "删除、复制、插入空白页、撤销、预览栏显示方式正常"],
-            ["合计", "95", "95", "0", "无失败用例"],
+            ["合计", "96", "96", "0", "无失败用例"],
         ],
         [4.0, 2.4, 2.4, 2.4, 5.2], "表格-2　测试结果汇总", S,
     )
@@ -1257,7 +1258,7 @@ def report() -> list:
         a = CASES[i]
         b = CASES[i + 1] if i + 1 < len(CASES) else ("", "")
         rows.append([a[0], a[1], b[0], b[1]])
-    st += make_table(rows, [1.7, 6.5, 1.7, 6.5], "表格-3　95 项自动化用例（全部通过）", S)
+    st += make_table(rows, [1.7, 6.5, 1.7, 6.5], "表格-3　96 项自动化用例（全部通过）", S)
 
     st.append(PageBreak())
     st.append(H1("5　性能数据", S))
@@ -1333,7 +1334,7 @@ def report() -> list:
             [".pen 文件关联", "注册表 HKCU 检查", "通过，指向 FocusPen.exe 参数"],
             ["静默卸载", "Uninstall.exe /S", "通过，程序、快捷方式、注册表清理"],
             ["卸载不影响文稿", "卸载后检查文档目录", "通过，文稿保留"],
-            ["版本信息", "exe 文件属性", "1.4.1，产品名与图标齐全"],
+            ["版本信息", "exe 文件属性", "1.4.2，产品名与图标齐全"],
         ],
         [3.6, 8.2, 4.4], "表格-5　安装与打包检查", S,
     )
@@ -1351,7 +1352,7 @@ def report() -> list:
         "手写 / 印刷字体对生僻字的覆盖不同，缺字会自动回退，可能造成个别字风格不一致。",
         "10 款字体使安装后体积约 247 MB；环境音需要系统音频设备。",
         "书架文件夹只支持一层，不支持嵌套子文件夹。",
-        "竖排时英文 / 数字保持正立，中文标点为近似位置；1.4.1 不包含云同步、字数统计与任何联网功能。",
+        "竖排时英文 / 数字保持正立，中文标点为近似位置；1.4.2 不包含云同步、字数统计与任何联网功能。",
     ], S)
 
     st.append(PageBreak())
@@ -1395,7 +1396,7 @@ def report() -> list:
 
     st.append(H1("9　结论", S))
     st.append(BODY(
-        "95 项自动化测试全部通过；书架封面网格、列表视图、搜索、标签、文件夹、拖拽移动、"
+        "96 项自动化测试全部通过；书架封面网格、列表视图、搜索、标签、文件夹、拖拽移动、"
         "拖拽时的文件夹高亮、手动排序、回收站、最近打开、导入与整库导出，"
         "以及连续滚动、双页对开、自动分页、页码、10 款字体、设置面板、夜间纸、校对模式、"
         "环境音、历史版本、PDF 导出、无边框窗口、安装与卸载均按预期工作；"
@@ -1417,10 +1418,10 @@ def main() -> None:
     out_en = ROOT / "User_Manual_EN.pdf"
     out_report = ROOT / "评测报告.pdf"
 
-    build_pdf(out_cn, "专注记 用户手册", manual_cn(), CN, "专注记 用户手册 1.4.1")
+    build_pdf(out_cn, "专注记 用户手册", manual_cn(), CN, "专注记 用户手册 1.4.2")
     build_pdf(out_en, "FocusPen User Manual", manual_en(), EN,
-              "FocusPen User Manual 1.4.1", page_word="Page")
-    build_pdf(out_report, "专注记 评测报告", report(), CN, "专注记 评测报告 1.4.1")
+              "FocusPen User Manual 1.4.2", page_word="Page")
+    build_pdf(out_report, "专注记 评测报告", report(), CN, "专注记 评测报告 1.4.2")
 
     if MISSING:
         print("WARNING unmapped chars:", "".join(sorted(MISSING)))

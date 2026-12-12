@@ -8,7 +8,7 @@ from pathlib import Path
 APP_NAME = "专注记"
 APP_NAME_EN = "FocusPen"
 APP_ID = "FocusPen"
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 ORG = "FocusPen"
 
 # 页面尺寸：内部统一使用 96dpi 像素（1 单位 = 1/96 英寸）

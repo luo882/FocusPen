@@ -466,7 +466,7 @@ def title_frame(t: float) -> QImage:
     p.setPen(QColor(MUTED))
     p.drawText(
         QRectF(card.left(), card.top() + 450, card.width(), 40),
-        Qt.AlignmentFlag.AlignCenter, "FocusPen 1.4.1  ·  离线  ·  开源",
+        Qt.AlignmentFlag.AlignCenter, "FocusPen  ·  离线  ·  开源",
     )
     draw_pen(
         p, QPointF(card.right() - 90, card.bottom() - 70),

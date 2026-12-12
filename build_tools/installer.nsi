@@ -5,7 +5,7 @@ Unicode true
 
 !define APP_NAME "专注记"
 !define APP_ID "FocusPen"
-!define APP_VERSION "1.4.1"
+!define APP_VERSION "1.4.2"
 !define APP_PUBLISHER "FocusPen"
 !define APP_EXE "FocusPen.exe"
 !define REG_UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\FocusPen"
@@ -18,7 +18,7 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "${APP_NAME} ${APP_VERSION}"
 
-VIProductVersion "1.4.1.0"
+VIProductVersion "1.4.2.0"
 VIAddVersionKey "ProductName" "${APP_NAME}"
 VIAddVersionKey "CompanyName" "${APP_PUBLISHER}"
 VIAddVersionKey "FileDescription" "专注记 安装程序"
